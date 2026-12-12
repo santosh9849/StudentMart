@@ -10,5 +10,5 @@ export function getApiBaseUrl(resourcePath = "") {
     }
 
     const normalizedPath = String(resourcePath).trim().replace(/^\/+/, "");
-    return normalizedPath ? ${baseOrigin}/ : baseOrigin;
+    return normalizedPath ? `${baseOrigin}/${normalizedPath}` : baseOrigin;
 }
