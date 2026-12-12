@@ -1,15 +1,16 @@
-import axios from "axios";
+﻿import axios from "axios";
+import { getApiBaseUrl } from "./apiBase";
 
-const wishlistAPI = axios.create({
-    baseURL: "http://localhost:5000/api/wishlist"
+const client = axios.create({
+    baseURL: getApiBaseUrl("api/wishlist")
 });
 
-wishlistAPI.interceptors.request.use((config) => {
+client.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+        config.headers.Authorization = Bearer ;
     }
     return config;
 });
 
-export default wishlistAPI;
+export default client;

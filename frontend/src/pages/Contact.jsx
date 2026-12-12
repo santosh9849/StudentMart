@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+
+import { getApiBaseUrl } from "../apiBase";
 
 function getStoredUser() {
     const token = localStorage.getItem("token");
@@ -39,7 +40,7 @@ function Contact() {
     useEffect(() => {
         const fetchContact = async () => {
             try {
-                const res = await axios.get("http://localhost:5000/api/contact");
+                const res = await axios.get(getApiBaseUrl("api/contact"));
                 const data = res.data?.contact || res.data || {};
                 const merged = {
                     email: data.email || DEFAULT_CONTACT.email,
@@ -80,7 +81,7 @@ function Contact() {
         try {
             const token = localStorage.getItem("token");
             const res = await axios.put(
-                "http://localhost:5000/api/contact",
+                getApiBaseUrl("api/contact"),
                 form,
                 {
                     headers: {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 
@@ -59,7 +59,7 @@ function Login() {
             const serverMsg =
                 err.response?.data?.message ||
                 (err.code === "ERR_NETWORK"
-                    ? "Cannot reach backend server on http://localhost:5000. Make sure the backend is running."
+                    ? "Cannot reach the backend server. Please check your connection or server status."
                     : "Login failed. Please check your email and password.");
             setError(serverMsg);
         } finally {

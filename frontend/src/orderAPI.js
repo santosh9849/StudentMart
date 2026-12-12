@@ -1,18 +1,16 @@
-import axios from "axios";
+﻿import axios from "axios";
+import { getApiBaseUrl } from "./apiBase";
 
-const orderAPI = axios.create({
-    baseURL: "http://localhost:5000/api/orders"
+const client = axios.create({
+    baseURL: getApiBaseUrl("api/orders")
 });
 
-// Attach login token automatically
-orderAPI.interceptors.request.use((config) => {
+client.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
-
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+        config.headers.Authorization = Bearer ;
     }
-
     return config;
 });
 
-export default orderAPI;
+export default client;

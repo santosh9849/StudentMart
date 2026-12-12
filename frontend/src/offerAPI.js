@@ -1,15 +1,16 @@
-import axios from "axios";
+﻿import axios from "axios";
+import { getApiBaseUrl } from "./apiBase";
 
-const offerAPI = axios.create({
-    baseURL: "http://localhost:5000/api/offers"
+const client = axios.create({
+    baseURL: getApiBaseUrl("api/offers")
 });
 
-offerAPI.interceptors.request.use((config) => {
+client.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+        config.headers.Authorization = Bearer ;
     }
     return config;
 });
 
-export default offerAPI;
+export default client;
