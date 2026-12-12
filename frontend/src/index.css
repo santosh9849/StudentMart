@@ -1,0 +1,593 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #F8F7FF;
+    color: #17152B;
+    min-height: 100vh;
+}
+
+/* Form Card */
+.form-container {
+    width: 420px;
+    max-width: 92%;
+    margin: 55px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(69, 32, 168, 0.08);
+    border: 1px solid #EDE3FF;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #4520A8;
+    font-size: 25px;
+}
+
+/* Input Fields */
+.form-container input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 17px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.form-container input:focus {
+    border-color: #6C35D9;
+    box-shadow: 0 0 0 3px rgba(108, 53, 217, 0.14);
+}
+
+/* Buttons */
+.form-container button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #6C35D9 0%, #3987F5 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.form-container button:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+}
+
+.form-container p {
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .form-container {
+        margin: 30px auto;
+        padding: 25px;
+    }
+}
+
+/* Dashboard */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.welcome-banner {
+    background: linear-gradient(120deg, #4520A8 0%, #6C35D9 55%, #3987F5 100%);
+    color: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 28px rgba(69, 32, 168, 0.18);
+}
+
+.welcome-banner h1 {
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #17152B;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.profile-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #EDE3FF;
+    box-shadow: 0 6px 18px rgba(23, 21, 43, 0.05);
+}
+
+.profile-card h3 {
+    color: #4520A8;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.profile-card p {
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.dashboard-actions button {
+    padding: 13px 25px;
+    background: linear-gradient(90deg, #6C35D9 0%, #3987F5 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-actions button:hover {
+    opacity: 0.94;
+}
+
+.loading {
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* Profile Page */
+.profile-container label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #17152B;
+}
+
+.profile-container .profile-subtitle {
+    color: #4b5563;
+    margin-bottom: 25px;
+}
+
+.profile-container input[readonly] {
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+/* Change Password */
+.password-subtitle {
+    color: #4b5563;
+    margin-bottom: 25px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #17152B;
+}
+
+.form-container .show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.form-container .show-password input {
+    width: auto;
+    margin: 0;
+}
+
+.success-message {
+    color: #15803d;
+}
+
+.error-message {
+    color: #dc2626;
+}
+/* ==========================================================================
+   Universal Responsive Sizing (Laptop, Desktop, Tablet & Mobile)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* Keep main workspace fluid beside any sidebar */
+.main-content,
+.content-area,
+.page-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Tablet screens (<= 1024px) */
+@media (max-width: 1024px) {
+    .csh-shell,
+    .wl-shell,
+    .sm-contact-shell {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+}
+
+/* Mobile phones (<= 640px) */
+@media (max-width: 640px) {
+    .csh-page,
+    .wl-page,
+    .tc-profile-page,
+    .sm-contact-page,
+    .dashboard-container {
+        padding: 10px 10px 28px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .sm-contact-shell {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .csh-featured-grid,
+    .wl-grid,
+    .csh-kpi-grid,
+    .csh-profile-strip,
+    .tc-profile-summary-grid,
+    .tc-profile-form-grid,
+    .sm-contact-top-grid,
+    .sm-contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Auto-fit workspace across desktop, laptop, tablet, and mobile */
+.csh-page,
+.wl-page,
+.msc-page,
+.tc-profile-page,
+.sm-contact-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.csh-shell,
+.wl-shell,
+.msc-shell,
+.sm-contact-shell {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .csh-page,
+    .wl-page,
+    .msc-page,
+    .tc-profile-page,
+    .sm-contact-page,
+    .dashboard-container {
+        padding: 10px 10px 28px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .csh-featured-grid,
+    .wl-grid,
+    .csh-kpi-grid,
+    .csh-profile-strip,
+    .tc-profile-summary-grid,
+    .tc-profile-form-grid,
+    .sm-contact-top-grid,
+    .sm-contact-form-grid,
+    .msc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Balanced container width on desktop/laptop + clean responsive stacking */
+.csh-page,
+.wl-page,
+.msc-page,
+.tc-profile-page,
+.sm-contact-page {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 44px;
+}
+
+@media (max-width: 1024px) {
+    .csh-page,
+    .wl-page,
+    .msc-page,
+    .tc-profile-page,
+    .sm-contact-page {
+        max-width: 100%;
+        padding: 16px 16px 36px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .csh-page,
+    .wl-page,
+    .msc-page,
+    .tc-profile-page,
+    .sm-contact-page,
+    .dashboard-container {
+        max-width: 100%;
+        padding: 12px 12px 28px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .csh-featured-grid,
+    .wl-grid,
+    .csh-kpi-grid,
+    .csh-profile-strip,
+    .tc-profile-summary-grid,
+    .tc-profile-form-grid,
+    .sm-contact-top-grid,
+    .sm-contact-form-grid,
+    .msc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Balanced, Professional Viewport Sizing (Desktop, Laptop, Tablet & Mobile)
+   ========================================================================== */
+.csh-page,
+.wl-page,
+.msc-page,
+.tc-profile-page,
+.sm-contact-page {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 44px;
+}
+
+.csh-shell,
+.wl-shell,
+.msc-shell,
+.sm-contact-shell {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .csh-page,
+    .wl-page,
+    .msc-page,
+    .tc-profile-page,
+    .sm-contact-page {
+        max-width: 100%;
+        padding: 16px 16px 36px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .csh-page,
+    .wl-page,
+    .msc-page,
+    .tc-profile-page,
+    .sm-contact-page,
+    .dashboard-container {
+        max-width: 100%;
+        padding: 12px 12px 28px;
+    }
+
+    .csh-shell,
+    .wl-shell,
+    .msc-shell,
+    .sm-contact-shell {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .csh-featured-grid,
+    .wl-grid,
+    .csh-kpi-grid,
+    .csh-profile-strip,
+    .tc-profile-summary-grid,
+    .tc-profile-form-grid,
+    .sm-contact-top-grid,
+    .sm-contact-form-grid,
+    .msc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Smooth Zoom & Viewport Scaling Across Every Page
+   ========================================================================== */
+html {
+    font-size: clamp(14px, 0.92vw, 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body,
+#root {
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.app-main,
+.app-main.with-sidebar {
+    min-width: 0;
+}
+
+.app-main .csh-page,
+.app-main .wl-page,
+.app-main .msc-page,
+.app-main .tc-profile-page,
+.app-main .sm-contact-page,
+.app-main .product-page {
+    width: 100%;
+    max-width: min(1320px, 94vw);
+    margin: 0 auto;
+    padding: clamp(14px, 1.8vw, 28px) clamp(14px, 2vw, 32px) clamp(28px, 3vw, 48px);
+}
+
+@media (max-width: 900px) {
+    .app-main .csh-page,
+    .app-main .wl-page,
+    .app-main .msc-page,
+    .app-main .tc-profile-page,
+    .app-main .sm-contact-page,
+    .app-main .product-page {
+        max-width: 100%;
+        padding: 14px 14px 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-main .csh-page,
+    .app-main .wl-page,
+    .app-main .msc-page,
+    .app-main .tc-profile-page,
+    .app-main .sm-contact-page,
+    .app-main .product-page,
+    .app-main .dashboard-container {
+        max-width: 100%;
+        padding: 10px 10px 26px;
+    }
+}
+
+/* ==========================================================================
+   Products Storefront (.pm-catalog-layout) — Flush Next to App Sidebar
+   ========================================================================== */
+.app-main .pm-catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(215px, 265px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.app-main .pm-sidebar-rail,
+.app-main .pm-catalog-layout > div {
+    min-width: 0;
+    width: 100%;
+}
+
+.app-main .pm-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.app-main .pm-product-card {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .app-main .pm-catalog-layout {
+        grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .app-main .pm-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-main .pm-catalog-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-main .pm-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+}
