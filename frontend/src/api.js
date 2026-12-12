@@ -1,4 +1,4 @@
-import axios from "axios";
+﻿import axios from "axios";
 
 const DEFAULT_LOCAL_BASE_URL = "http://localhost:5000/api/users";
 
@@ -13,9 +13,9 @@ function resolveApiBaseUrl() {
         return cleaned;
     }
     if (cleaned.endsWith("/api")) {
-        return `${cleaned}/users`;
+        return ${cleaned}/users;
     }
-    return `${cleaned}/api/users`;
+    return ${cleaned}/api/users;
 }
 
 const api = axios.create({
@@ -25,7 +25,7 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+        config.headers.Authorization = Bearer ;
     }
     return config;
 });
